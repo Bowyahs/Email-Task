@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Email Sender</title>
+  <style>
+    body { font-family: Arial; padding: 40px; }
+    input { padding: 8px; width: 250px; margin-top: 10px; }
+    button { padding: 10px 15px; margin-top: 15px; }
+  </style>
+</head>
+
+<body>
+
+  <h2>Good morning Bharath — Have a good day!</h2>
+
+  <input type="email" id="email" placeholder="Enter email">
+  <br>
+  <button onclick="sendEmail()">Send Email</button>
+
+  <p id="status"></p>
+
+  <script>
+    function sendEmail() {
+      const email = document.getElementById("email").value;
+      const content = "Good morning Bhavya — Have a good day!";
+
+      fetch("http://localhost:5000/send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          to: email,
+          subject: "Your Page Content",
+          body: content
+        })
+      })
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("status").innerText = data.message;
+      })
+      .catch(() => {
+        document.getElementById("status").innerText = "Error sending email";
+      });
+    }
+  </script>
+
+</body>
+</html>
